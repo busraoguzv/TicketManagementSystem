@@ -21,7 +21,7 @@ public class TicketList {
     //add a new ticket reservation to the list
     public void addTicket(Ticket t){
         TicketNode newTicket=new TicketNode(t);
-        if(head==null){
+        if(isEmpty()){
             head=newTicket;
         }else{
             TicketNode temp=head;
@@ -42,26 +42,27 @@ public class TicketList {
         TicketNode current=head;
         //create a new node for previous
         TicketNode prev=null;
-        while(current.next!=null && current.data.getTicketId()!=id){
+        while(current!=null && current.data.getTicketId()!=id){
             //keep the previous
             prev=current;
             current=current.next;
         }
-        if(current.next!=null){
-            Ticket removedTicket=current.data;
-            if(prev==null){
-                //if the  node is head
-                head=current.next;
-            }else{
-                //link the previous node and after the current
-                prev.next=current.next;
-            }
-            //return the removed ticket
-            return removedTicket;
-        }
         //if id is not in the list
-        return null;
+        if(current==null) {
+            return null;
+        }
+        Ticket removedTicket=current.data;
+        if(prev==null){
+            //if the  node is head
+            head=current.next;
+        }else{
+            //link the previous node and after the current
+            prev.next=current.next;
+        }
+        //return the removed ticket
+        return removedTicket;
     }
+
     //search for a reserved ticket
     //and return ticket's information
     public Ticket findTicket(int id){
