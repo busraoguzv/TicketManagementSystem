@@ -18,7 +18,7 @@ public class Test3Scenario {
         records.pop();
         records.pop();
         //printing the remaining queue
-
+        records.printStack();
 
     }
 }
