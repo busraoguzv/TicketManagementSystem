@@ -34,5 +34,4 @@ public class CinemaSystem {
         cancellationStack.printStack();
 
     }
-
 }
