@@ -29,9 +29,7 @@ public class Ticket {
     public String getSeatNumber(){
         return seatNumber;
     }
-    public String getShowTime() {
-        return showTime;
-    }
+    public String getShowTime() { return showTime; }
 
     //setter methods
     public void setTicketId(int ticketId) {

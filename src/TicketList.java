@@ -112,39 +112,57 @@ public class TicketList {
     public boolean isEmpty(){
         return head==null;
     }
+
+    //print sorted ticketList applying a merge sort on array
     public void printTicketsSortedByShowTime(){
+        //find the array size from linked list
         int count=size();
         if(count==0){
             System.out.println("There is no tickets in the list");
             return;
         }
+        //create an array that holds linked list's elements
         Ticket[] arr=new Ticket[count];
+        //start from head and copy items in array
         TicketNode temp=head;
         int index=0;
         while(temp!=null){
             arr[index]=temp.data;
             temp=temp.next;
         }
+        //sort array using mergeSortArray method
         mergeSortArray(arr,0,arr.length-1);
         System.out.println("Tickets sorted by show time:");
+        //print sorted array
         for(Ticket ticket:arr){
             System.out.println("Ticket Id:"+ticket.getTicketId()+"| Show Time: "+ticket.getShowTime());
         }
     }
+
+    //divides an array into two parts left and right
     private void mergeSortArray(Ticket[] arr,int left,int right){
+        //base case:if array has 1 element or invalid
         if(left>=right){
             return;
         }
+        //find the mid to split array for equal parts
         int mid=(left+right)/2;
+        //recursively sort left part
         mergeSortArray(arr,left,mid);
+        //recursively sort right part
         mergeSortArray(arr,mid+1,right);
+        //merge left and right parts
         mergeArray(arr,left,mid,right);
     }
+
+    //merges two parts into single array
     public void mergeArray(Ticket[] arr,int left,int mid,int right){
         int leftSize=mid-left+1;
         int rightSize=right-mid;
+        //create temporary arrays for left and right arrays
         Ticket[] tempArrayLeft=new Ticket[leftSize];
         Ticket[] tempArrayRight=new Ticket[rightSize];
+        //copy values into temporary arrays
         for(int i=0;i<leftSize;i++){
             tempArrayLeft[i]=arr[left+i];
         }
@@ -156,9 +174,12 @@ public class TicketList {
         int j=0;
         int k=left;
         while(i<leftSize && j<rightSize){
-            if(tempArrayLeft[i].getShowTime() <= tempArrayRight[j].getShowTime()){
-                arr[k++]=tempArrayLeft[i++];
+            //comparing strings with compareTo
+            if(tempArrayLeft[i].getShowTime().compareTo(tempArrayRight[j].getShowTime())<=0 ){
+                //if left ticket earlier or equal
+                arr[k++]=tempArrayLeft[i++];//assign kth index and increase k
             }else{
+                //otherwise pick the right ticket
                 arr[k++]=tempArrayRight[j++];
             }
         }
