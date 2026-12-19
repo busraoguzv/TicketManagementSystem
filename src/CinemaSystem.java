@@ -9,6 +9,7 @@ public class CinemaSystem {
         this.seatQueue=new SeatQueue();
         this.cancellationStack=new CancellationStack();
     }
+
     //Add a new ticket to the system
     public void addTicket(Ticket ticket){
         ticketList.addTicket(ticket);
@@ -29,6 +30,7 @@ public class CinemaSystem {
         return seatQueue.dequeue();
     }
 
+    //print current ticket system
     public void printCurrentSystem(){
         System.out.println("     Active Tickets:    ");
         ticketList.printList();
@@ -36,6 +38,7 @@ public class CinemaSystem {
         seatQueue.printQueue();
         System.out.println("     Cancellation Records: ");
         cancellationStack.printStack();
+
 
     }
 }
