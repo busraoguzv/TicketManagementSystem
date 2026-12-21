@@ -104,37 +104,47 @@ public class TicketList {
         //start from head
         TicketNode temp=head;
         while(temp!=null){
-            System.out.println(temp.data.getTicketId());
+            System.out.println(temp.data);
             //move to the next ticket
             temp=temp.next;
         }
     }
+
     public boolean isEmpty(){
         return head==null;
+    }
+
+    public Ticket[] toArray(){
+        //create new array for list
+        Ticket[] array=new Ticket[size()];
+        //start from head
+        TicketNode temp=head;
+        //start index 0
+        int i=0;
+        //traverse Ticketlist
+        while(temp!=null){
+            //copy each ticket into array
+            array[i++]=temp.data;
+            //move next node
+            temp=temp.next;
+        }
+        //return new array
+        return array;
     }
 
     //print sorted ticketList applying a merge sort on array
     public void printTicketsSortedByShowTime(){
         //find the array size from linked list
-        int count=size();
-        if(count==0){
+        Ticket[] tickets=toArray();
+        if(tickets.length==0){
             System.out.println("There is no tickets in the list");
             return;
         }
-        //create an array that holds linked list's elements
-        Ticket[] arr=new Ticket[count];
-        //start from head and copy items in array
-        TicketNode temp=head;
-        int index=0;
-        while(temp!=null){
-            arr[index]=temp.data;
-            temp=temp.next;
-        }
         //sort array using mergeSortArray method
-        mergeSortArray(arr,0,arr.length-1);
+        mergeSortArray(tickets,0,tickets.length-1);
         System.out.println("Tickets sorted by show time:");
         //print sorted array
-        for(Ticket ticket:arr){
+        for(Ticket ticket:tickets){
             System.out.println("Ticket Id:"+ticket.getTicketId()+"| Show Time: "+ticket.getShowTime());
         }
     }
@@ -190,6 +200,25 @@ public class TicketList {
         while(j<rightSize){
             arr[k++]=tempArrayRight[j++];
         }
+    }
+    private long parseShoeTimeToLong(String showTime){
+        if(showTime==null){
+            return Long.MAX_VALUE;
+        }
+        String[] parts=showTime.trim().split(":");
+        long hour=0;
+        //from string to long
+        // converts hours to long
+        for(int i=0;i<parts[0].length();i++){
+            hour=hour*10+(parts[0].charAt(i)-'0');
+        }
+        //convert minutes to long
+        long minutes=0;
+        for(int i=0;i<parts[1].length();i++){
+            minutes=minutes*10+(parts[1].charAt(i)-'0');
+        }
+        return hour*60+minutes;
+
     }
 
 }
