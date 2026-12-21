@@ -38,7 +38,7 @@ public class CinemaSystem {
         seatQueue.printQueue();
         System.out.println("     Cancellation Records: ");
         cancellationStack.printStack();
-
-
+        System.out.println("     Active Tickets Sorted by Show Time: ");
+        ticketList.printTicketsSortedByShowTime();
     }
 }
