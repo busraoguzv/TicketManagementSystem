@@ -193,7 +193,7 @@ public class TicketList {
                 arr[k++]=tempArrayRight[j++];
             }
         }
-        //copy any remaning elements
+        //copy any remaining elements
         while(i<leftSize){
             arr[k++]=tempArrayLeft[i++];
         }
@@ -201,23 +201,27 @@ public class TicketList {
             arr[k++]=tempArrayRight[j++];
         }
     }
-    private long parseShoeTimeToLong(String showTime){
+
+    //convert string to long
+    private long parseShowTimeToLong(String showTime){
         if(showTime==null){
             return Long.MAX_VALUE;
         }
+        //Splitting the string using array
+        //before and after the ":"
         String[] parts=showTime.trim().split(":");
         long hour=0;
-        //from string to long
-        // converts hours to long
         for(int i=0;i<parts[0].length();i++){
+            //turning ASCII char into its numeric value by subtracting '0'
             hour=hour*10+(parts[0].charAt(i)-'0');
         }
-        //convert minutes to long
-        long minutes=0;
+        long minute=0;
         for(int i=0;i<parts[1].length();i++){
-            minutes=minutes*10+(parts[1].charAt(i)-'0');
+            //turning ASCII char into its numeric value by subtracting '0'
+            minute=minute*10+(parts[1].charAt(i)-'0');
         }
-        return hour*60+minutes;
+        //merge them into a single value
+        return hour*60+minute;
 
     }
 
