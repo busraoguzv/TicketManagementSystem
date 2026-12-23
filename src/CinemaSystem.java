@@ -32,13 +32,17 @@ public class CinemaSystem {
 
     //print current ticket system
     public void printCurrentSystem(){
-        System.out.println("     Active Tickets:    ");
+        System.out.println("\nActive Tickets:    ");
         ticketList.printList();
-        System.out.println("     Waiting Queue:    ");
+        System.out.println("\nWaiting Queue:    ");
         seatQueue.printQueue();
-        System.out.println("     Cancellation Records: ");
+        System.out.println("\nCancellation Records: ");
         cancellationStack.printStack();
-        System.out.println("     Active Tickets Sorted by Show Time: ");
+        System.out.println("\nActive Tickets Sorted by Show Time: ");
+        ticketList.printTicketsSortedByShowTime();
+    }
+
+    public void printTicketsBySortedShowTime(){
         ticketList.printTicketsSortedByShowTime();
     }
 }
