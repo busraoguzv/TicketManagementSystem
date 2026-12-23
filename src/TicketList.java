@@ -1,3 +1,5 @@
+import org.w3c.dom.Node;
+
 public class TicketList {
     //
     public class TicketNode{
@@ -203,26 +205,123 @@ public class TicketList {
     }
 
     //convert string to long
-    private long parseShowTimeToLong(String showTime){
-        if(showTime==null){
+    private long parseShowTimeToLong(String showTime) {
+        if (showTime == null) {
             return Long.MAX_VALUE;
         }
         //Splitting the string using array
         //before and after the ":"
-        String[] parts=showTime.trim().split(":");
-        long hour=0;
-        for(int i=0;i<parts[0].length();i++){
+        String[] parts = showTime.trim().split(":");
+        long hour = 0;
+        for (int i = 0; i < parts[0].length(); i++) {
             //turning ASCII char into its numeric value by subtracting '0'
-            hour=hour*10+(parts[0].charAt(i)-'0');
+            hour = hour * 10 + (parts[0].charAt(i) - '0');
         }
-        long minute=0;
-        for(int i=0;i<parts[1].length();i++){
+        long minute = 0;
+        for (int i = 0; i < parts[1].length(); i++) {
             //turning ASCII char into its numeric value by subtracting '0'
-            minute=minute*10+(parts[1].charAt(i)-'0');
+            minute = minute * 10 + (parts[1].charAt(i) - '0');
         }
         //merge them into a single value
-        return hour*60+minute;
+        return hour * 60 + minute;
 
+    }
+
+    //creativity method
+    private boolean currentMovies(String[] movies,int size,String target){
+        if(target==null){
+            return false;
+        }
+        for(int i=0;i<size;i++){
+            if(target.equals(movies[i])){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void mappingSeatsByMovieName(char maxRow, int maxColm){
+        if(isEmpty()){
+            System.out.println("There is no active tickets in the list");
+            return;
+        }
+        char normalMaxRow=Character.toUpperCase(maxRow);
+        if(normalMaxRow<'A'|| normalMaxRow>'Z'||maxColm<=0){
+            System.out.println("Invalid row number");
+            return;
+        }
+        String[] movies=new String[size()];
+        int movieSize=0;
+
+        TicketNode curr=head;
+        while(curr!=null){
+            String movie=curr.data.getMovieName();
+            if(movie!=null && !currentMovies(movies,movieSize,movie)){
+                movies[movieSize++]=movie;
+            }
+            curr=curr.next;
+        }
+        for(int i=0; i<movieSize;i++){
+            mappingSeatsForMovieName(movies[i],normalMaxRow,maxColm);
+            System.out.println();
+        }
+    }
+    public void mappingSeatsForMovieName(String movieName,char maxRow, int maxColm){
+        char normalMaxRow=Character.toUpperCase(maxRow);
+        if(normalMaxRow<'A'|| normalMaxRow>'Z'||maxColm<=0){
+            System.out.println("Invalid row number");
+            return;
+        }
+        int rows=(normalMaxRow-'A')+1;
+        boolean[][] occupied=new boolean[rows][maxColm];
+        int booked=0;
+
+        TicketNode curr=head;
+        while(curr!=null){
+            if(movieName!=null && movieName.equals(curr.data.getMovieName())){
+                String seat=curr.data.getSeatNumber();
+                if(seat!=null&&seat.length()>=2){
+                    int rowIndex=Character.toUpperCase(seat.charAt(0))-'A';
+
+                    int column=0;
+                    for(int i=1;i<seat.length();i++){
+                        char ch=seat.charAt(i);
+                        if(ch>='0'&&ch<=9){
+                            column=column*10+(ch-'0');
+                        }
+                    }
+                    int colIndex=column-1;
+                    if(rowIndex<0 || rowIndex>=rows||colIndex<0||colIndex>=maxColm){
+                        System.out.println("WARNING! Seat "+seat+" for ticket "+curr.data.getTicketId()+" ("+movieName+") is invalid.");
+                    }else if(!occupied[rowIndex][colIndex]){
+                        occupied[rowIndex][colIndex]=true;
+                        booked++;
+                    }
+                }
+            }
+            curr=curr.next;
+        }
+        int totalSeats=rows*maxColm;
+        double occupancy=(booked*100.0)/totalSeats;
+
+        System.out.println(" MOVIE: "+movieName+"([X]=Booked , [.]=Available)");
+        System.out.println("  ");
+        for(int c=1;c<=maxColm;c++){
+            System.out.printf("%2d ",c);
+        }
+        System.out.println();
+
+        for(int r=0;r<rows;r++){
+            System.out.printf("%c ",(char)(r+'A'));
+            for(int c=0;c<maxColm;c++){
+                System.out.print(occupied[r][c]?"[X]":"[.]");
+                if(c<maxColm-1){
+                    System.out.print(" ");
+                }
+                System.out.println();
+            }
+            System.out.printf("Occupancy:%d/%d (%.1f%%)%n",booked,totalSeats,occupancy);
+        }
     }
 
 }
