@@ -20,5 +20,15 @@ public class Test4Scenario {
 
         cinemaSystem.addCancellationRecord(new CancellationRecord(1,"Melis Çakır",2001L));
         cinemaSystem.addCancellationRecord( new CancellationRecord(6,"Bellingham",2002L));
+
+        for(int i=0; i<4;i++){
+            cinemaSystem.processWaitingCustomer();
+        }
+
+        System.out.println("\n------FINAL SYSTEM STATE------");
+        cinemaSystem.printCurrentSystem();
+
+        System.out.println("\n------SORTED SYSTEM STATE------");
+        cinemaSystem.printCurrentSystem();
     }
 }
