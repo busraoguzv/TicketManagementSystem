@@ -241,24 +241,30 @@ public class TicketList {
     }
 
     public void mappingSeatsByMovieName(char maxRow, int maxColm){
-        if(isEmpty()){
+        if(isEmpty()){//if there is no active tickets
             System.out.println("There is no active tickets in the list");
             return;
         }
+        //if letter is lowercase change all to uppercase
         char normalMaxRow=Character.toUpperCase(maxRow);
+        //check letter is valid or not and column
         if(normalMaxRow<'A'|| normalMaxRow>'Z'||maxColm<=0){
-            System.out.println("Invalid row number");
+            System.out.println("Invalid row number.");
             return;
         }
+        //store movie name using array
         String[] movies=new String[size()];
         int movieSize=0;
 
         TicketNode curr=head;
         while(curr!=null){
             String movie=curr.data.getMovieName();
+            //check if movie not already added in the array
             if(movie!=null && !currentMovies(movies,movieSize,movie)){
+                //add and increase
                 movies[movieSize++]=movie;
             }
+            //move the next
             curr=curr.next;
         }
         for(int i=0; i<movieSize;i++){
