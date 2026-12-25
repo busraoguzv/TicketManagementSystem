@@ -2,12 +2,16 @@ public class CinemaSystem {
     private TicketList ticketList;
     private SeatQueue seatQueue;
     private CancellationStack cancellationStack;
+    //konsolda temiz çıktı için default renksiz
+    private final ConsoleView consoleView;
 
     //default constructor
     public CinemaSystem(){
         this.ticketList=new TicketList();
         this.seatQueue=new SeatQueue();
         this.cancellationStack=new CancellationStack();
+        //renkli ANSI çıktı istersek true yapalım
+        this.consoleView=new ConsoleView(false);
     }
 
     //Add a new ticket to the system
@@ -44,5 +48,25 @@ public class CinemaSystem {
 
     public void printTicketsBySortedShowTime(){
         ticketList.printTicketsSortedByShowTime();
+    }
+
+    //creativity:all movie seat maps using the shared ConsoleView
+    public void mappingSeatsByMovieName(char maxRow,int maxColumn){
+        ticketList.mappingSeatsBySession(maxRow,maxColumn,consoleView);
+    }
+
+    //creativity overload:pass a custom ConsoleView if needed
+    public void mappingSeatsByMovieName(char maxRow,int maxColumn,ConsoleView view){
+        ticketList.mappingSeatsBySession(maxRow,maxColumn,view);
+    }
+
+    //creativity:single movie seat map using the shared ConsoleView
+    public void mappingSeatsForMovieName(String sessionKey, char maxRow, int maxColumn){
+        ticketList.mappingSeatsForSession(sessionKey,maxRow,maxColumn,consoleView);
+    }
+
+    //creativity overload: single movie seat map with a custom ConsoleView
+    public void mappingSeatsForMovieName(String sessionKey, char maxRow, int maxColumn, ConsoleView view){
+        ticketList.mappingSeatsForSession(sessionKey,maxRow,maxColumn,view);
     }
 }
