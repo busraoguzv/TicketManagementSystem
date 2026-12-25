@@ -1,6 +1,9 @@
 public class Test4Scenario {
     public static void main(String[] args){
         CinemaSystem cinemaSystem=new CinemaSystem();
+        ConsoleView view = new ConsoleView(true);
+
+
         cinemaSystem.addTicket(new Ticket(1,"Melis Çakır","Shutter Island", "A1", "21:00"));
         cinemaSystem.addTicket(new Ticket(2,"Esra Erez","Your Name", "A2", "14:30"));
         cinemaSystem.addTicket(new Ticket(3,"Selin Taşdemir","Howl's Moving Castle", "B1", "09:15"));
@@ -30,5 +33,12 @@ public class Test4Scenario {
 
         System.out.println("\n------SORTED SYSTEM STATE------");
         cinemaSystem.printCurrentSystem();
+
+
+        System.out.println("=== SEAT MAP BY SESSION (CHRONOLOGICAL) ===");
+        cinemaSystem.mappingSeatsByMovieName('C', 10, view);
+
+        System.out.println("=== SINGLE SESSION CHECK ===");
+        cinemaSystem.mappingSeatsForMovieName("Your Name @ 14:30", 'C', 10, view);
     }
 }
