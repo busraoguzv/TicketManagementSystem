@@ -45,7 +45,17 @@ public class SeatQueue {
     public int size(){
         return size;
     }
+
     public void printQueue(){
+        //check if it is empty
+        if(isEmpty()){
+            System.out.println("Waiting queue is empty!");
+            return;
+        }
+        System.out.println("  ID    | MOVIE                   | REQUEST TIME | ORDER");
+        System.out.println("  ------+-------------------------+----------+------");
+
+
         SeatRequestNode temp=front;
         while(temp!=null){
             System.out.print(temp.data+" ");
