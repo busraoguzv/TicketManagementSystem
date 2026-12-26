@@ -100,11 +100,15 @@ public class TicketList {
             System.out.println("There is no tickets in the list");
             return;
         }
+        System.out.println("  ID  | CUSTOMER NAME     | MOVIE                    | SEAT |TIME");
+        System.out.println("  ----+------------------+-------------------------+------+------");
+
         //traverse through the list
         //start from head
         TicketNode temp=head;
         while(temp!=null){
-            System.out.println(temp.data);
+            Ticket ticket=temp.data;
+            System.out.printf(" %-3d | %-16s |%-23s | %-4s | %s%n",ticket.getTicketId(),ticket.getCustomerName(),ticket.getMovieName(),ticket.getSeatNumber(),ticket.getShowTime());
             //move to the next ticket
             temp=temp.next;
         }
@@ -252,13 +256,13 @@ public class TicketList {
         if(sessionKey==null){
             return null;
         }
-        int idx=sessionKey.lastIndexOf("@");
-        return (idx>=0)? sessionKey.substring(idx+3).trim():null;
+        int idx=sessionKey.lastIndexOf(" @ ");
+        return (idx>=0) ? sessionKey.substring(idx + 3).trim():null;
     }
     //seans keylerini saat sırasına göre dizide sıralar
     public void sortSessionsByTime(String[] sessions,int count){
         for(int i=0;i<count-1;i++){
-            for(int j=i+1;j<count-1-i;j++){
+            for(int j=0;j<count-1-i;j++){
                 long t1=parseShowTimeToLong(extractShowTime(sessions[j]));
                 long t2=parseShowTimeToLong(extractShowTime(sessions[j+1]));
                 if(t1>t2||(t1==t2&& sessions[j].compareTo(sessions[j+1])>0)){
@@ -349,17 +353,17 @@ public class TicketList {
 
         String movieName=sessionKey;
         String showTime="N/A";
-        int separatorIdx=(sessionKey!=null)?sessionKey.lastIndexOf("@"):-1;
+        int separatorIdx=(sessionKey!=null)?sessionKey.lastIndexOf(" @ "):-1;
         if(separatorIdx>=0){
             movieName=sessionKey.substring(0,separatorIdx).trim();
             showTime=sessionKey.substring(separatorIdx+3).trim();
         }
-        String headerLine="| MOVIE: "+movieName+"   |   SHOW TIME: "+showTime;
+        String headerLine="| MOVIE: "+movieName+" | SHOW TIME: "+showTime+" |";
 
 
-        System.out.println(safeView.colorize("+"+safeView.repeat("-",lineWidth)+"+",ConsoleView.CYAN));
-        System.out.println(safeView.colorize("| SESSION: "+sessionKey,ConsoleView.CYAN));
-        System.out.println(safeView.colorize("+"+safeView.repeat("-",lineWidth)+"+",ConsoleView.CYAN));
+        System.out.println(safeView.colorize("+"+safeView.repeat("-",lineWidth)+"+",ConsoleView.PINK));
+        System.out.println(safeView.colorize(headerLine,ConsoleView.BRIGHT_PINK));
+        System.out.println(safeView.colorize("+"+safeView.repeat("-",lineWidth)+"+",ConsoleView.PINK));
 
         System.out.print("   ");
         for(int c=1;c<=maxColm;c++){
