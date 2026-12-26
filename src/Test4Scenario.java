@@ -25,20 +25,23 @@ public class Test4Scenario {
         cinemaSystem.addCancellationRecord( new CancellationRecord(6,"Bellingham",2002L));
 
         for(int i=0; i<4;i++){
-            cinemaSystem.processWaitingCustomer();
+            SeatRequest served=cinemaSystem.processWaitingCustomer();
+            if(served!=null){
+                System.out.println("[QUEUE SERVED] "+served);
+            }
         }
 
-        System.out.println("\n------FINAL SYSTEM STATE------");
+        //print final state
         cinemaSystem.printCurrentSystem();
 
         System.out.println("\n------SORTED SYSTEM STATE------");
-        cinemaSystem.printCurrentSystem();
+        cinemaSystem.printTicketsBySortedShowTime();
 
+        System.out.println();
+        view.printBanner("SEAT MAP BY SESSION (CHRONOLOGICAL)");
+        cinemaSystem.mappingSeatsBySession('C', 10, view);
 
-        System.out.println("=== SEAT MAP BY SESSION (CHRONOLOGICAL) ===");
-        cinemaSystem.mappingSeatsByMovieName('C', 10, view);
-
-        System.out.println("=== SINGLE SESSION CHECK ===");
-        cinemaSystem.mappingSeatsForMovieName("Your Name @ 14:30", 'C', 10, view);
+        view.printBanner("SINGLE SESSION CHECK");
+        cinemaSystem.mappingSeatsForSession("Your Name @ 14:30", 'C', 10, view);
     }
 }
