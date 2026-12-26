@@ -11,8 +11,28 @@ public class ConsoleView {
     //boş koltuklar ([_]) için soluk gri renk kodu
     public static final String DIM="\u001B[90m";
 
+    public static final String BRIGHT_PINK="\u001B[95m";
+    public static final String PINK="\u001B[35m";
+
     //ANSI kaçış kodlarının aktif olup olmadığını tutar
     private final boolean colorEnabled;
+
+    public void printBanner(String title){
+        int width =Math.max(48,title.length()+6);
+        String border="+"+repeat("-",width)+"+";
+        System.out.println(colorize(border,BRIGHT_PINK));
+        System.out.println(colorize("| "+title+repeat(" ",Math.max(0,width-title.length()-2))+"|",BRIGHT_PINK));
+        System.out.println(colorize(border,PINK));
+    }
+    public void printSectionHeader(String title){
+        System.out.println();
+        System.out.println(colorize("▶️"+title,BRIGHT_PINK));
+        System.out.println(colorize(repeat("-",48),DIM));
+    }
+    public void printBoxRow(String label,String value){
+        String text=String.format("| %-18s : %s",label,value);
+        System.out.println(text);
+    }
 
     //renkli veya renksiz konsol görünümünü seçer
     public ConsoleView(boolean colorEnabled) {
