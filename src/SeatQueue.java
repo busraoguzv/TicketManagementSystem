@@ -57,9 +57,27 @@ public class SeatQueue {
 
 
         SeatRequestNode temp=front;
+        //for ordering requests
+        int index=1;
         while(temp!=null){
-            System.out.print(temp.data+" ");
+            SeatRequest request=temp.data;
+            String order;
+            if(temp==front&&temp.next==null){
+                order="FRONT/REAR";
+            }
+            else if(temp==front){
+                order="FRONT";
+            }
+            else if(temp==rear){
+                order="REAR";
+            }
+            else{
+                order="-->"+index;
+            }
+            System.out.printf("  %-5d | %-23s | %-8s | %s%n",request.getCustomerId(),request.getMovieName(),request.getRequestTime(),order);
             temp=temp.next;
+            //increase index
+            index++;
         }
         System.out.println();
     }
