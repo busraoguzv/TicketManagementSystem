@@ -16,6 +16,12 @@ public class CancellationRecord {
     public long getCancellationTime() {
         return cancellationTime;
     }
+    public String getFormattedCancellationTime(){
+        long hour=cancellationTime/100;
+        long min=cancellationTime%100;
+        return  String.format("%02d:%02d",hour,min);
+    }
+
     public void setTicketId(int ticketId){
         this.ticketId=ticketId;
     }
@@ -27,8 +33,6 @@ public class CancellationRecord {
     }
     @Override
     public String toString() {
-        long hour=cancellationTime/100;
-        long minute=cancellationTime%100;
-        return String.format("\n{Cancellation Id: %d | Customer Name: %s | Cancellation Time: %02d:%02d",cancellationTime,customerName,hour,minute);
+        return String.format(" %-9d | %-16s | %s",ticketId,customerName,getFormattedCancellationTime());
     }
 }

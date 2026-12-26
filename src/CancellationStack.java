@@ -66,12 +66,38 @@ public class CancellationStack {
             System.out.println("Cancellation stack is empty.");
             return;
         }
+        System.out.printf(" %-9s | %-16s | %-5s | %s%n","ID","CUSTOMER NAME","TIME","POSITION");
+        System.out.println(" -----------+------------------+-------+---------");
+
         //start from the top
         Node current=top;
+        //with boolean understand if it is top
+        boolean isTop=true;
         //traverse every element
         while(current!=null){
-            System.out.println(current.data);
+            CancellationRecord record=current.data;
+            //find the position of record
+            String position;
+            //if there is only one record
+            if(isTop && current.next==null){
+                position="TOP/BASE";
+            }
+            //if the record is last one
+            else if(isTop){
+                position="TOP";
+            }
+            //if the record is first
+            else if(current.next==null){
+                position="BASE";
+            }
+            //if the record int the middle
+            else{
+                position="MIDDLE";
+            }
+            System.out.printf("  %-9d | %-16s | %-5s | %s%n",record.getTicketId(),record.getCustomerName(),record.getFormattedCancellationTime(),position);
             current=current.next;
+            //after the first loop top is false
+            isTop=false;
         }
     }
 }
