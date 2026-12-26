@@ -36,13 +36,19 @@ public class CinemaSystem {
 
     //print current ticket system
     public void printCurrentSystem(){
-        System.out.println("\nActive Tickets:    ");
+        //
+        consoleView.printBanner("  -    ");
+
+        consoleView.printSectionHeader("ACTIVE TICKETS ("+ticketList.size()+")");
         ticketList.printList();
-        System.out.println("\nWaiting Queue:    ");
+
+        consoleView.printSectionHeader("WAITING QUEUE");
         seatQueue.printQueue();
-        System.out.println("\nCancellation Records: ");
+
+        consoleView.printSectionHeader("CANCELLATION RECORDS");
         cancellationStack.printStack();
-        System.out.println("\nActive Tickets Sorted by Show Time: ");
+
+        consoleView.printSectionHeader("ACTIVE TICKETS (Sorted by Show Time)");
         ticketList.printTicketsSortedByShowTime();
     }
 
@@ -51,22 +57,22 @@ public class CinemaSystem {
     }
 
     //creativity:all movie seat maps using the shared ConsoleView
-    public void mappingSeatsByMovieName(char maxRow,int maxColumn){
+    public void mappingSeatsBySession(char maxRow, int maxColumn){
         ticketList.mappingSeatsBySession(maxRow,maxColumn,consoleView);
     }
 
     //creativity overload:pass a custom ConsoleView if needed
-    public void mappingSeatsByMovieName(char maxRow,int maxColumn,ConsoleView view){
+    public void mappingSeatsBySession(char maxRow, int maxColumn, ConsoleView view){
         ticketList.mappingSeatsBySession(maxRow,maxColumn,view);
     }
 
     //creativity:single movie seat map using the shared ConsoleView
-    public void mappingSeatsForMovieName(String sessionKey, char maxRow, int maxColumn){
+    public void mappingSeatsForSession(String sessionKey, char maxRow, int maxColumn){
         ticketList.mappingSeatsForSession(sessionKey,maxRow,maxColumn,consoleView);
     }
 
     //creativity overload: single movie seat map with a custom ConsoleView
-    public void mappingSeatsForMovieName(String sessionKey, char maxRow, int maxColumn, ConsoleView view){
+    public void mappingSeatsForSession(String sessionKey, char maxRow, int maxColumn, ConsoleView view){
         ticketList.mappingSeatsForSession(sessionKey,maxRow,maxColumn,view);
     }
 }
