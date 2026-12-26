@@ -100,8 +100,8 @@ public class TicketList {
             System.out.println("There is no tickets in the list");
             return;
         }
-        System.out.println("  ID  | CUSTOMER NAME     | MOVIE                    | SEAT |TIME");
-        System.out.println("  ----+------------------+-------------------------+------+------");
+        System.out.println(" ID  | CUSTOMER NAME    | MOVIE                  | SEAT |TIME  |");
+        System.out.println(" -----+-----------------+------------------------+------+------");
 
         //traverse through the list
         //start from head
