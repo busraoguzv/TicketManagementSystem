@@ -2,6 +2,7 @@ public class CinemaSystem {
     private TicketList ticketList;
     private SeatQueue seatQueue;
     private CancellationStack cancellationStack;
+    private int nextTicketId;
     //konsolda temiz çıktı için default renksiz
     private final ConsoleView consoleView;
 
@@ -11,7 +12,7 @@ public class CinemaSystem {
         this.seatQueue=new SeatQueue();
         this.cancellationStack=new CancellationStack();
         //renkli ANSI çıktı istersek true yapalım
-        this.consoleView=new ConsoleView(false);
+        this.consoleView=new ConsoleView(true);
     }
 
     //Add a new ticket to the system
@@ -36,19 +37,28 @@ public class CinemaSystem {
 
     //print current ticket system
     public void printCurrentSystem(){
-        //
-        consoleView.printBanner("  -    ");
 
-        consoleView.printSectionHeader("ACTIVE TICKETS ("+ticketList.size()+")");
+        //active tickets
+        System.out.println(consoleView.colorize("ACTIVE TICKETS ("+ticketList.size()+")",ConsoleView.BRIGHT_PINK));
+        ConsoleView.printLanternFlowerDivider(consoleView,4);
         ticketList.printList();
 
-        consoleView.printSectionHeader("WAITING QUEUE");
+        //waiting queue
+        System.out.println();
+        System.out.println(consoleView.colorize("WAITING QUEUE",ConsoleView.CYAN));
+        ConsoleView.printLanternFlowerDivider(consoleView,4);
         seatQueue.printQueue();
 
-        consoleView.printSectionHeader("CANCELLATION RECORDS");
+        //cancellation records
+        System.out.println();
+        System.out.println(consoleView.colorize("CANCELLATION RECORDS",ConsoleView.PINK));
+        ConsoleView.printLanternFlowerDivider(consoleView,4);
         cancellationStack.printStack();
 
-        consoleView.printSectionHeader("ACTIVE TICKETS (Sorted by Show Time)");
+        //sorted tickets
+        System.out.println();
+        System.out.println(consoleView.colorize("ACTIVE TICKETS (Sorted by Show Time)",ConsoleView.BRIGHT_YELLOW));
+        ConsoleView.printLanternFlowerBand(consoleView);
         ticketList.printTicketsSortedByShowTime();
     }
 

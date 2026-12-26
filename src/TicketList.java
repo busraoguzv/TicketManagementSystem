@@ -100,15 +100,15 @@ public class TicketList {
             System.out.println("There is no tickets in the list");
             return;
         }
-        System.out.println(" ID  | CUSTOMER NAME    | MOVIE                  | SEAT |TIME  |");
-        System.out.println(" -----+-----------------+------------------------+------+------");
+        System.out.printf(" %-4s | %-16s | %-28s | %-4s | %-5s%n","ID","CUSTOMER NAME","MOVIE","SEAT","TIME");
+        System.out.println("------+------------------+------------------------------+------+-------");
 
         //traverse through the list
         //start from head
         TicketNode temp=head;
         while(temp!=null){
             Ticket ticket=temp.data;
-            System.out.printf(" %-3d | %-16s |%-23s | %-4s | %s%n",ticket.getTicketId(),ticket.getCustomerName(),ticket.getMovieName(),ticket.getSeatNumber(),ticket.getShowTime());
+            System.out.printf(" %-3d | %-16s | %-28s | %-4s | %-5s%n",ticket.getTicketId(),ticket.getCustomerName(),ticket.getMovieName(),ticket.getSeatNumber(),ticket.getShowTime());
             //move to the next ticket
             temp=temp.next;
         }
@@ -146,10 +146,11 @@ public class TicketList {
         }
         //sort array using mergeSortArray method
         mergeSortArray(tickets,0,tickets.length-1);
-        System.out.println("Tickets sorted by show time:");
         //print sorted array
+        System.out.printf(" %-3s | %-16s | %-23s | %-4s | %s%n","ID","CUSTOMER NAME","MOVIE","SEAT","TIME");
+        System.out.println(" ----+------------------+-------------------------+------+------");
         for(Ticket ticket:tickets){
-            System.out.println("Ticket Id:"+ticket.getTicketId()+"| Show Time: "+ticket.getShowTime());
+            System.out.printf(" %-3s | %-16s | %-23s | %-4s | %s%n",ticket.getTicketId(),ticket.getCustomerName(),ticket.getMovieName(),ticket.getSeatNumber(),ticket.getShowTime());
         }
     }
 
@@ -207,7 +208,7 @@ public class TicketList {
     }
 
     //convert string to long
-    private long parseShowTimeToLong(String showTime) {
+    public long parseShowTimeToLong(String showTime) {
         if (showTime == null) {
             return Long.MAX_VALUE;
         }
@@ -349,46 +350,63 @@ public class TicketList {
         int totalSeats=rows*maxColm;
         double occupancy=(booked*100.0)/totalSeats;
         int aisleAfter=maxColm/2;
-        int lineWidth=Math.max(40,maxColm*4+6);
 
         String movieName=sessionKey;
         String showTime="N/A";
-        int separatorIdx=(sessionKey!=null)?sessionKey.lastIndexOf(" @ "):-1;
+        int separatorIdx;
+        if(sessionKey!=null){
+            separatorIdx=sessionKey.lastIndexOf(" @ ");
+        }else{
+            separatorIdx=-1;
+        }
         if(separatorIdx>=0){
             movieName=sessionKey.substring(0,separatorIdx).trim();
             showTime=sessionKey.substring(separatorIdx+3).trim();
         }
-        String headerLine="| MOVIE: "+movieName+" | SHOW TIME: "+showTime+" |";
+        int boxWidth=54;
+        String rawHeader="MOVIE: "+movieName+" | SHOW TIME: "+showTime;
+        if(rawHeader.length()>boxWidth-4){
+            rawHeader=rawHeader.substring(0,boxWidth-7)+"...";
+        }
+
+        String border="+"+safeView.repeat("-",boxWidth)+"+";
+        String headerLine=String.format("| %-"+(boxWidth-2)+"s |",rawHeader);
 
 
-        System.out.println(safeView.colorize("+"+safeView.repeat("-",lineWidth)+"+",ConsoleView.PINK));
+        System.out.println(safeView.colorize(border,ConsoleView.PINK));
         System.out.println(safeView.colorize(headerLine,ConsoleView.BRIGHT_PINK));
-        System.out.println(safeView.colorize("+"+safeView.repeat("-",lineWidth)+"+",ConsoleView.PINK));
+        System.out.println(safeView.colorize(border,ConsoleView.PINK));
 
-        System.out.print("   ");
+        System.out.print("    ");
         for(int c=1;c<=maxColm;c++){
             if( c==aisleAfter+1 && maxColm>=4){
-                System.out.print(" | ");
+                System.out.print("| ");
             }
-            System.out.printf("%3d ",c);
+            if(c<10){
+                System.out.print(" "+c+"  ");
+            }else{
+                System.out.print(c+"  ");
+            }
         }
         System.out.println();
-
+        //koltuk satırları
         for(int r=0;r<rows;r++){
-            System.out.printf("%c ",(char)(r+'A'));
+            System.out.printf("%c   ", (char) ('A' + r));
             for(int c=0;c<maxColm;c++){
                 if(c==aisleAfter&& maxColm>=4){
-                    System.out.print(" | ");
+                    System.out.print("| ");
                 }
-                String cell=occupied[r][c]? safeView.colorize("[X]",ConsoleView.RED):safeView.colorize("[_]",ConsoleView.DIM);
-                System.out.print(cell);
-                if(c<maxColm-1){
-                    System.out.print(" ");
+                String cell;
+                if(occupied[r][c]){
+                    cell=safeView.colorize("(*)",ConsoleView.BRIGHT_YELLOW);
+                }else{
+                    cell=safeView.colorize("( )",ConsoleView.DIM);
                 }
+                System.out.print(cell+ " ");
             }
             System.out.println();
         }
-        System.out.println(safeView.repeat("-",lineWidth+2));
-        System.out.printf("Occupancy:%d/%d (%.1f%%) %s%n",booked,totalSeats,occupancy,safeView.occupancyBar(booked,totalSeats,20));
+        System.out.println(safeView.colorize(safeView.repeat("-",boxWidth+2),ConsoleView.DIM));
+        System.out.printf("Occupancy: %d/%d (%.1f%%) %s%n",booked,totalSeats,occupancy,safeView.occupancyBar(booked,totalSeats,20));
     }
 }

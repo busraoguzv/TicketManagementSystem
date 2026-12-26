@@ -66,7 +66,7 @@ public class CancellationStack {
             System.out.println("Cancellation stack is empty.");
             return;
         }
-        System.out.printf(" %-9s | %-16s | %-5s | %s%n","ID","CUSTOMER NAME","TIME","POSITION");
+        System.out.printf("  %-9s | %-16s | %-5s | %s%n","ID","CUSTOMER NAME","TIME","POSITION");
         System.out.println(" -----------+------------------+-------+---------");
 
         //start from the top

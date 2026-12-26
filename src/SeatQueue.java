@@ -1,7 +1,4 @@
 public class SeatQueue {
-    public void print() {
-    }
-
     private class SeatRequestNode{
         SeatRequest data;
         SeatRequestNode next;
@@ -46,21 +43,22 @@ public class SeatQueue {
         return size;
     }
 
+    //print queue method
     public void printQueue(){
         //check if it is empty
         if(isEmpty()){
             System.out.println("Waiting queue is empty!");
             return;
         }
-        System.out.println("  ID    | MOVIE                   | REQUEST TIME | ORDER");
-        System.out.println("  ------+-------------------------+----------+------");
-
+        System.out.printf("  %-5s | %-18s | %-23s | %-12s | %s%n","ID","CUSTOMER NAME","MOVIE","REQUEST TIME","ORDER");
+        System.out.println("  ------+--------------------+-------------------------+--------------+-------");
 
         SeatRequestNode temp=front;
         //for ordering requests
         int index=1;
         while(temp!=null){
             SeatRequest request=temp.data;
+            //find the position of elements in the queue
             String order;
             if(temp==front&&temp.next==null){
                 order="FRONT/REAR";
@@ -72,9 +70,9 @@ public class SeatQueue {
                 order="REAR";
             }
             else{
-                order="-->"+index;
+                order="->"+index;
             }
-            System.out.printf("  %-5d | %-23s | %-8s | %s%n",request.getCustomerId(),request.getMovieName(),request.getRequestTime(),order);
+            System.out.printf("  %-5d | %-18s | %-23s | %-12s | %s%n",request.getCustomerId(),request.getCustomerName(),request.getMovieName(),request.getFormattedRequestTime(),order);
             temp=temp.next;
             //increase index
             index++;

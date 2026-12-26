@@ -9,20 +9,22 @@ public class ConsoleView {
     //salon çevresi başlığı için camgöbeği renk kodu
     public static final String CYAN="\u001B[36m";
     //boş koltuklar ([_]) için soluk gri renk kodu
-    public static final String DIM="\u001B[90m";
+    public static final String DIM="\u001B[2m";
 
     public static final String BRIGHT_PINK="\u001B[95m";
     public static final String PINK="\u001B[35m";
+    public static final String BRIGHT_YELLOW="\u001B[93m";
+    public static final String MAGENTA = "\u001B[35m";
 
     //ANSI kaçış kodlarının aktif olup olmadığını tutar
     private final boolean colorEnabled;
 
-    public void printBanner(String title){
-        int width =Math.max(48,title.length()+6);
-        String border="+"+repeat("-",width)+"+";
-        System.out.println(colorize(border,BRIGHT_PINK));
-        System.out.println(colorize("| "+title+repeat(" ",Math.max(0,width-title.length()-2))+"|",BRIGHT_PINK));
-        System.out.println(colorize(border,PINK));
+    public void printBanner(){
+        System.out.println();
+        printLanternFlowerBand(this);
+        System.out.println(this.colorize("                  N I G H T   O F   L A N T E R N S", BRIGHT_YELLOW));
+        printLanternFlowerDivider(this,4);
+        System.out.println();
     }
     public void printSectionHeader(String title){
         System.out.println();
@@ -84,4 +86,66 @@ public class ConsoleView {
         //dolu ve boş kısmı birleştirir
         return "["+repeat("#",filled)+repeat("_",width-filled)+"]";
     }
-}
+    public static void printLanternFlowerDivider(ConsoleView view,int count){
+        String lantern =view.colorize(" [ * ] ",ConsoleView.BRIGHT_YELLOW);
+        String flower=view.colorize(" -(*)- ",ConsoleView.MAGENTA);
+
+        StringBuilder sb=new StringBuilder("  ");
+        for(int i=0;i<count;i++){
+            sb.append(lantern);
+            if(i<count-1){
+                sb.append("  ").append(flower).append("  ");
+            }
+        }
+        System.out.println(sb.toString());
+    }
+    public static void printLanternFlowerBand(ConsoleView view){
+        if(view==null){
+            return;
+        }
+        String lanternTop= view.colorize("+---+",DIM);
+        String lanternMiddle= view.colorize("| * |",BRIGHT_YELLOW);
+        String lanternBottom= view.colorize("+---+",DIM);
+
+
+        String flowerTop=view.colorize(".-.   .-.",ConsoleView.BRIGHT_YELLOW);
+        String flowerMid=view.colorize("(   ",ConsoleView.BRIGHT_YELLOW)+view.colorize("(*)",ConsoleView.MAGENTA)+view.colorize("   )",ConsoleView.BRIGHT_YELLOW);
+        String flowerBottom=view.colorize("'-'   '-'",ConsoleView.BRIGHT_YELLOW);
+
+        String topLine="  "+lanternTop+"    "+flowerTop+"    "+lanternTop+"    "+flowerTop+"    "+lanternTop+"    "+flowerTop;
+        String midLine="  " + lanternMiddle + "   " + flowerMid + "   " + lanternMiddle + "   " + flowerMid + "   " + lanternMiddle+ "   " +flowerMid ;
+        String bottomLine="  " + lanternBottom + "    " + flowerBottom + "    " + lanternBottom + "    " + flowerBottom + "    " + lanternBottom + "    "+flowerBottom ;
+        System.out.println(topLine);
+        System.out.println(midLine);
+        System.out.println(bottomLine);
+
+    }
+    public void sleepSlowly(long time) {
+        try {
+            Thread.sleep(time);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+        public void playLanternIntro () {
+            System.out.println();
+            printLanternFlowerBand(this);
+
+            String title = "N I G H T   O F   L A N T E R N S";
+            System.out.print("              ");
+            for (int i = 0; i < title.length(); i++) {
+                System.out.print(colorize(String.valueOf(title.charAt(i)), ConsoleView.BRIGHT_YELLOW));
+                System.out.flush();
+                sleepSlowly(18);
+            }
+            System.out.println();
+            printLanternFlowerDivider(this, 4);
+            System.out.print("  Lantern rising");
+            for (int i = 0; i < 3; i++) {
+                sleepSlowly(180);
+                System.out.print(colorize(".", BRIGHT_YELLOW));
+                System.out.flush();
+            }
+            System.out.println("\n");
+        }
+    }

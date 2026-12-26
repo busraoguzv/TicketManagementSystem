@@ -49,6 +49,6 @@ public class Ticket {
     }
     //
     public String toString(){
-        return String.format("{ID: %d | Customer Name: %s | Movie Name: %s | Seat Number: %s | Show Time: %s}",ticketId,customerName,movieName,seatNumber,showTime);
+        return String.format(" %-3d | %-16s | %-28s | %-4s | %-5s%n",ticketId,customerName,movieName,seatNumber,showTime);
     }
 }
