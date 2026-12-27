@@ -2,8 +2,6 @@
 public class ConsoleView {
     //ANSI renk ve biçimlendirmeyi sıfırlar
     public static final String RESET="\u001B[0m";
-    //Dolu koltuklar ([X]) için kırmızı renk kodu
-    public static final String RED="\u001B[31m";
     //uygun durumlar için yeşil renk kodu
     public static final String GREEN="\u001B[32m";
     //salon çevresi başlığı için camgöbeği renk kodu
@@ -25,15 +23,6 @@ public class ConsoleView {
         System.out.println(this.colorize("                  N I G H T   O F   L A N T E R N S", BRIGHT_YELLOW));
         printLanternFlowerDivider(this,4);
         System.out.println();
-    }
-    public void printSectionHeader(String title){
-        System.out.println();
-        System.out.println(colorize("▶️"+title,BRIGHT_PINK));
-        System.out.println(colorize(repeat("-",48),DIM));
-    }
-    public void printBoxRow(String label,String value){
-        String text=String.format("| %-18s : %s",label,value);
-        System.out.println(text);
     }
 
     //renkli veya renksiz konsol görünümünü seçer
