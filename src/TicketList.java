@@ -84,6 +84,8 @@ public class TicketList {
         //id is not found
         return null;
     }
+
+    //give the length of list
     public int size(){
         int count=0;
         TicketNode curr=head;
@@ -93,6 +95,7 @@ public class TicketList {
         }
         return count;
     }
+
     //print all tickets currently in the list
     public void printList(){
         //check if is empty
@@ -113,11 +116,12 @@ public class TicketList {
             temp=temp.next;
         }
     }
-
+    //check if list is empty
     public boolean isEmpty(){
         return head==null;
     }
 
+    //keep the list as an array
     public Ticket[] toArray(){
         //create new array for list
         Ticket[] array=new Ticket[size()];
@@ -140,7 +144,7 @@ public class TicketList {
     public void printTicketsSortedByShowTime(){
         //find the array size from linked list
         Ticket[] tickets=toArray();
-        if(tickets.length==0){
+        if(size()==0){
             System.out.println("There is no tickets in the list");
             return;
         }
@@ -218,6 +222,7 @@ public class TicketList {
         long hour = 0;
         for (int i = 0; i < parts[0].length(); i++) {
             //turning ASCII char into its numeric value by subtracting '0'
+            //moving the digit with *10
             hour = hour * 10 + (parts[0].charAt(i) - '0');
         }
         long minute = 0;
@@ -230,7 +235,8 @@ public class TicketList {
 
     }
 
-    //creativity method
+    //creativity methods
+    //check if it is already added sessions or not
     private boolean currentSessions(String[] sessions, int size, String target){
         if(target==null){
             return false;
@@ -249,24 +255,39 @@ public class TicketList {
         if (ticket == null || ticket.getMovieName() == null) {
             return null;
         }
-        String time = (ticket.getShowTime() != null) ? ticket.getShowTime().trim() : "N/A";
+        //check if time is null or not
+        String time;
+        if(ticket.getShowTime()!=null){
+            time=ticket.getShowTime().trim();
+        }else{
+            time="N/A";
+        }
         return ticket.getMovieName() + " @ " + time;
     }
 
+    //find the showTime only and return
     private String extractShowTime(String sessionKey){
         if(sessionKey==null){
             return null;
         }
+        //find the first index of " @ "
         int idx=sessionKey.lastIndexOf(" @ ");
-        return (idx>=0) ? sessionKey.substring(idx + 3).trim():null;
+        if(idx>=0){
+            return sessionKey.substring(idx+3).trim();
+        }else{
+            return null;
+        }
     }
-    //seans keylerini saat sırasına göre dizide sıralar
+    //sort sessions by show time with bubble sort
     public void sortSessionsByTime(String[] sessions,int count){
         for(int i=0;i<count-1;i++){
+            //last i th elements already sorted so move others
             for(int j=0;j<count-1-i;j++){
+                //take the show times
                 long t1=parseShowTimeToLong(extractShowTime(sessions[j]));
                 long t2=parseShowTimeToLong(extractShowTime(sessions[j+1]));
                 if(t1>t2||(t1==t2&& sessions[j].compareTo(sessions[j+1])>0)){
+                    //if t1 bigger than t2 or equal swap
                     String temp=sessions[j];
                     sessions[j]=sessions[j+1];
                     sessions[j+1]=temp;
@@ -274,7 +295,7 @@ public class TicketList {
             }
         }
     }
-
+    //find unique movies on the linked list and create seating map each of them
     public void mappingSeatsBySession(char maxRow, int maxColm,ConsoleView view){
         if(isEmpty()){//if there is no active tickets
             System.out.println("There is no active tickets in the list");
@@ -294,7 +315,7 @@ public class TicketList {
         TicketNode curr=head;
         while(curr!=null){
             String key=buildSessionKey(curr.data);
-            //
+            //if it is not in the sessions
             if(key!=null && !currentSessions(sessions,sessionCount,key)){
                 //add and increase
                 sessions[sessionCount++]=key;
@@ -302,55 +323,135 @@ public class TicketList {
             //move the next
             curr=curr.next;
         }
+        //sort by the session time
         sortSessionsByTime(sessions,sessionCount);
 
+        //print seats maps for every session
         for(int i=0; i<sessionCount;i++){
             mappingSeatsForSession(sessions[i],normalMaxRow,maxColm,view);
             System.out.println();
         }
     }
 
+
+    //returning available seats for waiting customer
+    public String findFirstAvailableSeat(String movieName,String showTime,char maxRow,int maxColm){
+        char normalMaxRow=Character.toUpperCase(maxRow);
+        if(movieName==null||showTime==null||normalMaxRow<'A'|| normalMaxRow>'Z'||maxColm<=0){
+            return null;
+        }
+        //creating session map using empty seats
+        int rows=(normalMaxRow-'A')+1;
+        boolean[][] occupied=new boolean[rows][maxColm];
+        //seans that we find change the format using @
+        String target=movieName.trim()+" @ "+showTime.trim();
+
+        //traverse active tickets and find occupied seats
+        TicketNode curr=head;
+        while(curr!=null){
+            String key=buildSessionKey(curr.data);
+            //session time equals the key
+            if(target.equals(key)){
+                //get seat number
+                String seat=curr.data.getSeatNumber();
+                //seat number must include number and letter
+                if(seat!=null && seat.length() >=2){
+                    //find row number
+                    int rowIdx=Character.toUpperCase(seat.charAt(0))-'A';
+                    int colm=0;
+                    //find the every number in seat number
+                    for(int i=0;i<seat.length();i++){
+                        char ch=seat.charAt(i);
+                        //if it is number or not
+                        if(ch>='0' && ch<='9'){
+                            //convert char to int
+                            colm=colm*10+(ch-'0');
+                        }
+                    }
+                    //for index
+                    int colIdx=colm-1;
+
+                    //boundary check
+                    if(rowIdx>=0 && rowIdx<rows && colIdx>=0 && colIdx<maxColm){
+                        //mark it (occupied)
+                        occupied[rowIdx][colIdx]=true;
+                    }
+                }
+            }
+            //move next
+            curr=curr.next;
+        }
+        //then traverse session to finding available seat
+        for(int r=0;r<rows;r++){
+            for(int c=0;c<maxColm;c++){
+                if(!occupied[r][c]){
+                    //return the available seat number
+                    return ""+(char)('A'+r)+(c+1);
+                }
+            }
+        }
+        //if session is full
+        return null;
+    }
+    //only for one session
     public void mappingSeatsForSession(String sessionKey,char maxRow, int maxColm,ConsoleView view){
         char normalMaxRow=Character.toUpperCase(maxRow);
         if(normalMaxRow<'A'|| normalMaxRow>'Z'||maxColm<=0){
             System.out.println("Invalid row number");
             return;
         }
-        ConsoleView safeView=(view!=null)?view:new ConsoleView(false);
+        //for the coloring
+        ConsoleView safeView;
+        if(view!=null){
+            safeView=view;
+        }else{
+            safeView=new ConsoleView(false);
+        }
+        //find row length
         int rows=(normalMaxRow-'A')+1;
+        //create matrices
         boolean[][] occupied=new boolean[rows][maxColm];
+        //keep booked ticket number
         int booked=0;
-
+        //traverse list
         TicketNode curr=head;
         while(curr!=null){
             String key=buildSessionKey(curr.data);
+            //find movie session in sessions
             if(sessionKey!=null && sessionKey.equals(key)){
                 String seat=curr.data.getSeatNumber();
                 if(seat!=null && seat.length()>=2){
                     int rowIndex=Character.toUpperCase(seat.charAt(0))-'A';
 
                     int column=0;
+                    //convert char to int for column
                     for(int i=1;i<seat.length();i++){
                         char ch=seat.charAt(i);
                         if(ch>='0'&& ch<='9'){
                             column=column*10+(ch-'0');
                         }
                     }
+                    //-1 for index
                     int colIndex=column-1;
+                    //check boundary
                     if(rowIndex<0 || rowIndex>=rows||colIndex<0||colIndex>=maxColm){
                         System.out.println("WARNING! Seat "+seat+" for ticket "+curr.data.getTicketId()+" ("+sessionKey+") is invalid.");
                     }else if(!occupied[rowIndex][colIndex]){
                         occupied[rowIndex][colIndex]=true;
+                        //if it is selled increase booked
                         booked++;
                     }
                 }
             }
+            //move next
             curr=curr.next;
         }
+        //for finding %occupancy
+        //find total seats number
         int totalSeats=rows*maxColm;
         double occupancy=(booked*100.0)/totalSeats;
         int aisleAfter=maxColm/2;
-
+        //find movie name and time from sessionKey
         String movieName=sessionKey;
         String showTime="N/A";
         int separatorIdx;
@@ -363,33 +464,39 @@ public class TicketList {
             movieName=sessionKey.substring(0,separatorIdx).trim();
             showTime=sessionKey.substring(separatorIdx+3).trim();
         }
+        //for header create box
         int boxWidth=54;
         String rawHeader="MOVIE: "+movieName+" | SHOW TIME: "+showTime;
         if(rawHeader.length()>boxWidth-4){
+            // if it is not fit in put  ...
             rawHeader=rawHeader.substring(0,boxWidth-7)+"...";
         }
 
         String border="+"+safeView.repeat("-",boxWidth)+"+";
         String headerLine=String.format("| %-"+(boxWidth-2)+"s |",rawHeader);
 
-
+        //colorizing
         System.out.println(safeView.colorize(border,ConsoleView.PINK));
         System.out.println(safeView.colorize(headerLine,ConsoleView.BRIGHT_PINK));
         System.out.println(safeView.colorize(border,ConsoleView.PINK));
 
         System.out.print("    ");
+        //printing column
         for(int c=1;c<=maxColm;c++){
+            //after every 4 column put "|" hall
             if( c==aisleAfter+1 && maxColm>=4){
                 System.out.print("| ");
             }
+            //for even
             if(c<10){
                 System.out.print(" "+c+"  ");
             }else{
+                //for odd
                 System.out.print(c+"  ");
             }
         }
         System.out.println();
-        //koltuk satırları
+        //print rows
         for(int r=0;r<rows;r++){
             System.out.printf("%c   ", (char) ('A' + r));
             for(int c=0;c<maxColm;c++){
@@ -397,6 +504,7 @@ public class TicketList {
                     System.out.print("| ");
                 }
                 String cell;
+                //if occupied put * in it
                 if(occupied[r][c]){
                     cell=safeView.colorize("(*)",ConsoleView.BRIGHT_YELLOW);
                 }else{
@@ -407,6 +515,7 @@ public class TicketList {
             System.out.println();
         }
         System.out.println(safeView.colorize(safeView.repeat("-",boxWidth+2),ConsoleView.DIM));
+        //for %occupancy
         System.out.printf("Occupancy: %d/%d (%.1f%%) %s%n",booked,totalSeats,occupancy,safeView.occupancyBar(booked,totalSeats,20));
     }
 }

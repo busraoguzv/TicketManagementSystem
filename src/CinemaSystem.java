@@ -1,9 +1,9 @@
 public class CinemaSystem {
+    //instance variables
     private TicketList ticketList;
     private SeatQueue seatQueue;
     private CancellationStack cancellationStack;
-    private int nextTicketId;
-    //konsolda temiz çıktı için default renksiz
+
     private final ConsoleView consoleView;
 
     //default constructor
@@ -26,14 +26,35 @@ public class CinemaSystem {
     }
 
     //Add a cancellation record to the stack
+    // and remove from active tickets
     public void addCancellationRecord(CancellationRecord cancellationRecord){
         cancellationStack.push(cancellationRecord);
+        ticketList.removeTicket(cancellationRecord.getTicketId());
     }
 
     //dequeue a waiting customer from the queue
     public SeatRequest processWaitingCustomer(){
         return seatQueue.dequeue();
     }
+
+    //confirm a customer from waiting list if it is available
+    public Ticket confirmNewTicket(int ticketId,String showTime,char maxRow,int maxColumn){
+        SeatRequest seatRequest=seatQueue.dequeue();
+        if(seatRequest==null){
+            return null;
+        }
+        //check if there is an available seat
+        String available= ticketList.findFirstAvailableSeat(seatRequest.getMovieName(),showTime,maxRow,maxColumn);
+        if(available==null){
+            return null;
+        }
+        //create new ticket
+        Ticket ticket=new Ticket(ticketId, seatRequest.getCustomerName(), seatRequest.getMovieName(),available,showTime);
+        //add it to the active ticket list
+        ticketList.addTicket(ticket);
+        return ticket;
+    }
+
 
     //print current ticket system
     public void printCurrentSystem(){
@@ -66,19 +87,9 @@ public class CinemaSystem {
         ticketList.printTicketsSortedByShowTime();
     }
 
-    //creativity:all movie seat maps using the shared ConsoleView
-    public void mappingSeatsBySession(char maxRow, int maxColumn){
-        ticketList.mappingSeatsBySession(maxRow,maxColumn,consoleView);
-    }
-
     //creativity overload:pass a custom ConsoleView if needed
     public void mappingSeatsBySession(char maxRow, int maxColumn, ConsoleView view){
         ticketList.mappingSeatsBySession(maxRow,maxColumn,view);
-    }
-
-    //creativity:single movie seat map using the shared ConsoleView
-    public void mappingSeatsForSession(String sessionKey, char maxRow, int maxColumn){
-        ticketList.mappingSeatsForSession(sessionKey,maxRow,maxColumn,consoleView);
     }
 
     //creativity overload: single movie seat map with a custom ConsoleView

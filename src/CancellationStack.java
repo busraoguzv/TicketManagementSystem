@@ -1,4 +1,3 @@
-
 public class CancellationStack {
     private class Node {
         CancellationRecord data;//stored cancellation record
@@ -11,6 +10,7 @@ public class CancellationStack {
     }
     private Node top;//top element of the stack
     private int size;//size of stack
+
     //initializes an empty stack
     public CancellationStack() {
         this.top=null;
@@ -20,10 +20,12 @@ public class CancellationStack {
     public boolean isEmpty() {
         return top==null;
     }
+
     //return the size of stack
     public int size() {
         return size;
     }
+
     //Add a cancellation record to the top of the stack
     public void push(CancellationRecord record){
         //create a new Node

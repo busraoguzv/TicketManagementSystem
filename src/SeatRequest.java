@@ -5,7 +5,7 @@ public class SeatRequest {
     private long requestTime;
     private String customerName;
 
-    //a parametriezed constructor
+    //a parametrized constructor
     //that accepts customerId,movieName and requestTime as parameters
     public SeatRequest(int customerId,String movieName,long requestTime,String customerName) {
         this.customerId=customerId;
@@ -23,6 +23,7 @@ public class SeatRequest {
     public long getRequestTime(){return requestTime;}
     public String getCustomerName(){return customerName;}
 
+    //convert long to string
     public String getFormattedRequestTime(){
         long hour = requestTime/100;
         long min = requestTime%100;

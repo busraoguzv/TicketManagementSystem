@@ -38,7 +38,7 @@ public class Test2Scenario {
         seatQueue.dequeue();
         seatQueue.dequeue();
 
-        //display the remaning queue
+        //display the remaining queue
         System.out.println();
         System.out.println(view.colorize("Final Queue ("+seatQueue.size()+" requests) ",ConsoleView.BRIGHT_PINK));
         seatQueue.printQueue();
